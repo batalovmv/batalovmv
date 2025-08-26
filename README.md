@@ -70,7 +70,7 @@ Node.js, MS SQL Server, JWT, Docker
 ## 📬 Контакты
 - 📧 Email: **batalov94@gmail.com**  
 - 📱 Telegram: [@batalovmv](https://t.me/batalovmv)  
-- 🌍 Москва (готов к переезду и командировкам)  
+- 🌍 Москва 
 
 ---
 ✨ Спасибо, что заглянули! Больше проектов — в моём [GitHub профиле](https://github.com/batalovmv).
