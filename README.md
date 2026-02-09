@@ -18,16 +18,16 @@ Fullstack-разработчик с коммерческим опытом и ф�
 ## 🛠 Технический стек
 
 ### Frontend
-React, TypeScript, Redux Toolkit, React Router, Tailwind CSS, CSS Modules, Vite, Socket.IO client, PWA, i18next, React Hook Form, Zustand
+React, TypeScript, Redux Toolkit, Zustand, React Query, React Router, Tailwind CSS, CSS Modules, Vite, framer-motion, Socket.IO client, PWA, i18next, React Hook Form
 
 ### Backend
 Node.js, Express, TypeScript, Socket.IO, PostgreSQL, Prisma, Redis, BullMQ, Firebase (Auth / Firestore / Storage / Cloud Functions), JWT, Passport (OAuth), S3, Nginx
 
 ### Python / AI
-Python, FastAPI, OpenAI API, Anthropic Claude API, Google Gemini API, edge-tts, ElevenLabs, faster-whisper, ChromaDB (RAG), OBS WebSocket
+Python, aiohttp, Pydantic, OpenAI API, Anthropic Claude API, Google Gemini API, edge-tts, ElevenLabs, faster-whisper, ChromaDB (RAG), OBS WebSocket
 
 ### DevOps & Tools
-Docker, GitHub Actions (CI/CD), PM2, Sentry, pnpm monorepo, Git
+Docker, GitHub Actions (CI/CD), PM2, Sentry, OpenTelemetry, pnpm monorepo, Git
 
 ### Боты
 Telegram (grammY), Twitch, YouTube Live, VK Video Live
@@ -36,20 +36,20 @@ Telegram (grammY), Twitch, YouTube Live, VK Video Live
 
 ## 📂 Проекты
 
-### MemAlerts — платформа мем-алертов для стримов
+### MemeLab — платформа для активации мемов на стримах
 > [GitHub](https://github.com/batalovmv/memalerts) · [memelab.ru](https://memelab.ru/)
 
-Полноценная платформа: зрители активируют мемы за баллы/монеты, стример управляет каталогом и настройками через дашборд. OBS overlay для отображения алертов на стриме.
+Платформа для активации мемов на стримах через channel points и другие механики. Зрители запускают мемы за баллы/монеты, стример управляет каталогом и настройками через дашборд. OBS overlay для отображения алертов на стриме.
 
 **Архитектура:** pnpm monorepo (`apps/backend`, `apps/frontend`, `packages/api-contracts`)
 
-- **Frontend:** React SPA (Vite) + Tailwind CSS, Redux Toolkit, React Router, i18next, Socket.IO client, PWA
-- **Backend:** Express + TypeScript, Socket.IO (real-time), PostgreSQL (Prisma), Redis, BullMQ (очереди), Twitch OAuth (Passport), S3
+- **Frontend:** React SPA (Vite) + Tailwind CSS, Redux Toolkit, Zustand, React Query, React Router, framer-motion, i18next, Socket.IO client, Sentry
+- **Backend:** Express + TypeScript, Socket.IO (real-time), PostgreSQL (Prisma), Redis, BullMQ (очереди), Twitch OAuth (Passport), S3, Sentry, OpenTelemetry
 - **Боты:** Twitch, YouTube Live, VK Video — чтение чата и активация мемов через channel points
-- **Инфраструктура:** GitHub Actions CI/CD, Sentry (мониторинг), beta/production среды, PM2, Nginx
+- **Инфраструктура:** GitHub Actions CI/CD, beta/production среды, PM2, Nginx
 - **Подход:** contract-first API (Zod schemas), layered architecture (handler → service → repository → prisma), runtime validation
 
-**Стек:** React, TypeScript, Redux Toolkit, Tailwind CSS, Vite, Express, Socket.IO, PostgreSQL, Prisma, Redis, BullMQ, S3, Sentry, Docker
+**Стек:** React, TypeScript, Redux Toolkit, Zustand, React Query, Tailwind CSS, Vite, Express, Socket.IO, PostgreSQL, Prisma, Redis, BullMQ, S3, Sentry, Docker
 
 ---
 
@@ -67,7 +67,7 @@ AI-ассистент, который смотрит стрим вместе с�
 - **Десктоп:** GUI-лаунчер для Windows (.exe), OBS Dock (веб-панель)
 - **Инфраструктура:** Docker, GitHub Actions CI/CD, автообновление через GitHub Releases
 
-**Стек:** Python, FastAPI, OpenAI API, Anthropic Claude API, Google Gemini API, edge-tts, ElevenLabs, faster-whisper, ChromaDB, OBS WebSocket, SQLite, Docker
+**Стек:** Python, aiohttp, OpenAI API, Anthropic Claude API, Google Gemini API, edge-tts, ElevenLabs, faster-whisper, ChromaDB, OBS WebSocket, SQLite, Docker
 
 ---
 
@@ -83,7 +83,7 @@ AI-ассистент, который смотрит стрим вместе с�
 - **Telegram-бот:** grammY, бронирование процедур, уведомления, админ-функции, расписание
 - **Деплой:** GitHub Pages (frontend), VPS (бот), Firebase Cloud Functions
 
-**Стек:** React, TypeScript, Redux Toolkit, React Hook Form, CSS Modules, Vite, Firebase (Auth / Firestore / Storage), grammY, PWA, GitHub Actions
+**Стек:** React, TypeScript, Redux Toolkit, React Hook Form, CSS Modules, Vite, Firebase (Auth / Firestore / Storage), Sentry, recharts, grammY, PWA, GitHub Actions
 
 ---
 
