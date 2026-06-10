@@ -1,122 +1,72 @@
-# Привет, я Михаил Баталов
-### Fullstack Developer (React · Node.js · TypeScript · Python)
+<h1 align="center">Hi, I'm Mikhail 👋</h1>
+<p align="center">
+  <b>Full-stack engineer · Platform & AI infrastructure · Founder of MemeLab</b>
+</p>
 
-📍 Москва
-📧 Email: batalov94@gmail.com
-📱 Telegram: [@batalovmv](https://t.me/batalovmv)
-
----
-
-## 🚀 О себе
-
-Fullstack-разработчик с коммерческим опытом и фокусом на React + TypeScript + Node.js.
-Строю real-time платформы, интеграции с AI-провайдерами и production-ready веб-приложения.
-Самостоятельно проектирую архитектуру, настраиваю CI/CD и довожу проекты до продакшена.
+<p align="center">
+  <a href="https://memelab.ru">🌐 memelab.ru</a> ·
+  <a href="mailto:batalov94@gmail.com">📫 batalov94@gmail.com</a>
+</p>
 
 ---
 
-## 🛠 Технический стек
+### 🚀 What I build
 
-### Frontend
-React, TypeScript, Redux Toolkit, Zustand, React Query, React Router, Tailwind CSS, CSS Modules, Vite, framer-motion, Socket.IO client, PWA, i18next, React Hook Form
+I design and run **[MemeLab](https://memelab.ru)** — a production platform for live streamers.
+It's a pnpm + Turborepo monorepo of ~12 microservices, all self-hosted and shipped to real users.
 
-### Backend
-Node.js, Express, TypeScript, Socket.IO, PostgreSQL, Prisma, Redis, BullMQ, Firebase (Auth / Firestore / Storage / Cloud Functions), JWT, Passport (OAuth), S3, Nginx
-
-### Python / AI
-Python, aiohttp, Pydantic, OpenAI API, Anthropic Claude API, Google Gemini API, edge-tts, ElevenLabs, faster-whisper, ChromaDB (RAG), OBS WebSocket
-
-### DevOps & Tools
-Docker, GitHub Actions (CI/CD), PM2, Sentry, OpenTelemetry, pnpm monorepo, Git
-
-### Боты
-Telegram (grammY), Twitch, YouTube Live, VK Video Live
-
----
-
-## 📂 Проекты
-
-### MemeLab — платформа для активации мемов на стримах
-> [GitHub](https://github.com/batalovmv/memalerts) · [memelab.ru](https://memelab.ru/)
-
-Платформа для активации мемов на стримах через channel points и другие механики. Зрители запускают мемы за баллы/монеты, стример управляет каталогом и настройками через дашборд. OBS overlay для отображения алертов на стриме.
-
-**Архитектура:** pnpm monorepo (`apps/backend`, `apps/frontend`, `packages/api-contracts`)
-
-- **Frontend:** React SPA (Vite) + Tailwind CSS, Redux Toolkit, Zustand, React Query, React Router, framer-motion, i18next, Socket.IO client, Sentry
-- **Backend:** Express + TypeScript, Socket.IO (real-time), PostgreSQL (Prisma), Redis, BullMQ (очереди), Twitch OAuth (Passport), S3, Sentry, OpenTelemetry
-- **Боты:** Twitch, YouTube Live, VK Video — чтение чата и активация мемов через channel points
-- **Инфраструктура:** GitHub Actions CI/CD, beta/production среды, PM2, Nginx
-- **Подход:** contract-first API (Zod schemas), layered architecture (handler → service → repository → prisma), runtime validation
-
-**Стек:** React, TypeScript, Redux Toolkit, Zustand, React Query, Tailwind CSS, Vite, Express, Socket.IO, PostgreSQL, Prisma, Redis, BullMQ, S3, Sentry, Docker
+| Service | What it does |
+|---|---|
+| 🎛 **memalerts** | Core platform — auth, OAuth, user profiles |
+| 🤖 **chatbot** | AI chatbot for Twitch, Kick, YouTube, VK |
+| 💬 **multichat** | Multi-platform chat aggregator + OBS widgets |
+| 🔔 **alerts** | Stream alerts (donations, subs, raids, follows) |
+| 📊 **statistics** | Streamer CMS / viewer CRM |
+| 🪙 **points** | Twitch channel-points miner |
+| 🧠 **ai-gateway** | LLM proxy + multi-provider failover |
+| 🗣 **voice** | TTS gateway with voice cloning (XTTS/F5) |
+| 📣 **notify** | Telegram/MAX stream announcements |
 
 ---
 
-### MemeLab Neiro — AI-компаньон для стримов
-> [GitHub](https://github.com/batalovmv/memlab-neiro) · [neiro-api.memelab.ru](https://neiro-api.memelab.ru)
+### 🛠 Tech I work with
 
-AI-ассистент, который смотрит стрим вместе со зрителями — читает чат, анализирует происходящее на экране и комментирует как реальный зритель. Учится на реакциях чата и улучшается со временем.
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
+![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat&logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 
-- **Multi-provider LLM:** OpenAI (routine), Claude (сложный юмор), Gemini Flash (vision) — двухуровневая маршрутизация с контролем бюджета
-- **Stream Vision:** захват экрана через OBS WebSocket + анализ скриншотов через LLM
-- **Self-learning:** адаптивная настройка стиля, частоты ответов и длины на основе реакций чата
-- **TTS/STT:** Edge TTS + ElevenLabs (с failover), faster-whisper (распознавание речи)
-- **RAG:** векторная БД (ChromaDB) для хранения и переиспользования удачных ответов
-- **Чат-платформы:** Twitch, YouTube Live, VK Video Live
-- **Десктоп:** GUI-лаунчер для Windows (.exe), OBS Dock (веб-панель)
-- **Инфраструктура:** Docker, GitHub Actions CI/CD, автообновление через GitHub Releases
-
-**Стек:** Python, aiohttp, OpenAI API, Anthropic Claude API, Google Gemini API, edge-tts, ElevenLabs, faster-whisper, ChromaDB, OBS WebSocket, SQLite, Docker
-
----
-
-### Alla Cosmetology — сайт косметолога + админ-панель + Telegram-бот
-> [GitHub](https://github.com/batalovmv/alla) · [batalovmv.github.io/alla](https://batalovmv.github.io/alla/)
-
-Сайт-визитка с каталогом процедур, формой записи и полноценной админ-панелью. Telegram-бот для уведомлений и управления записями.
-
-- **Публичная часть:** каталог процедур (фильтры, бесконечный скролл), страница процедуры, отзывы, контакты с формой записи
-- **Админ-панель:** CRUD процедур, отзывов, контактов; модерация; загрузка изображений; управление клиентами
-- **UX:** per-route Suspense + Skeleton, scroll reveal (IntersectionObserver), prefetch страниц (hover/idle), PWA
-- **SEO:** мета-теги, OG/Twitter, Schema.org, robots.txt, sitemap.xml
-- **Telegram-бот:** grammY, бронирование процедур, уведомления, админ-функции, расписание
-- **Деплой:** GitHub Pages (frontend), VPS (бот), Firebase Cloud Functions
-
-**Стек:** React, TypeScript, Redux Toolkit, React Hook Form, CSS Modules, Vite, Firebase (Auth / Firestore / Storage), Sentry, recharts, grammY, PWA, GitHub Actions
+**Areas:** distributed systems · microservice architecture · LLM integration & failover · real-time chat (Redis pub/sub, Centrifugo, WebSockets) · CI/CD & self-hosted DevOps · Chrome extensions (MV3) · TTS / voice synthesis
 
 ---
 
-## 💼 Опыт работы
+### 💡 What I'm good at
 
-### Junior JavaScript Developer — «Трудовой Ресурс»
-*Август 2022 – Февраль 2023*
-
-Разработка веб-приложения для автоматизации внутренних процессов компании.
-
-- Реализовал полный жизненный цикл заказов (создание → модерация → исполнение → завершение)
-- Сверстал ~70% интерфейсов по макетам Figma
-- Рефакторинг ~40% legacy-кода → улучшил читаемость и снизил число ошибок
-- Настроил авторизацию на JWT и подключил MySQL / MS SQL Server
-- Контейнеризировал проект в Docker
-
-**Стек:** TypeScript, React, Redux, SCSS, AntD, MUI, Vite, Node.js, MS SQL Server, JWT, Docker
+- **Microservice monorepos** — shared packages, isolated builds, per-service lockfile discipline
+- **AI/LLM plumbing** — multi-provider gateways with cost-aware routing, circuit breakers, and automatic failover across Claude / GPT / Gemini / Qwen / DeepSeek
+- **Self-hosted infrastructure** — Docker, Coolify auto-deploy, Traefik routing, VPS orchestration, zero GitHub Actions cost
+- **Real-time systems** — multi-platform chat aggregation, OBS overlays, live alerts
+- **Shipping end-to-end** — from Prisma schema to React UI to production deploy
 
 ---
 
-## 🎓 Образование
+### 📈 GitHub Stats
 
-**Бакалавр мировой экономики и торговли**
-Zhejiang University of Finance and Economics (2017–2022)
+<p align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=batalovmv&show_icons=true&theme=tokyonight&hide_border=true" height="160" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=batalovmv&layout=compact&theme=tokyonight&hide_border=true" height="160" />
+</p>
 
-### Дополнительное обучение
-- Курсы «JavaScript Fullstack Developer» (2022)
-- Интенсив по React (2024)
-- Самостоятельное изучение ML/AI (2024 — н.в.)
+<p align="center">
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=batalovmv&theme=tokyonight&hide_border=true" height="160" />
+</p>
 
 ---
 
-## 🌍 Языки
-- Русский — родной
-- Английский — B2
-- Китайский — A2
+<p align="center"><i>Building tools that make streaming smarter, one service at a time.</i></p>
