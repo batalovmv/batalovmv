@@ -1,72 +1,60 @@
-<h1 align="center">Hi, I'm Mikhail 👋</h1>
-<p align="center">
-  <b>Full-stack engineer · Platform & AI infrastructure · Founder of MemeLab</b>
-</p>
+<a href="https://memelab.ru"><img src="https://raw.githubusercontent.com/batalovmv/batalovmv/main/memelab.png" alt="memelab.ru — эфир без плагинов" width="100%"></a>
 
-<p align="center">
-  <a href="https://memelab.ru">🌐 memelab.ru</a> ·
-  <a href="mailto:batalov94@gmail.com">📫 batalov94@gmail.com</a>
-</p>
+## Mikhail Batalov
 
----
+I build **[MemeLab](https://memelab.ru)** — a broadcast rig for live streamers. The site calls itself
+*вещательная аппаратная*, a broadcast control room, and that is the whole brief: the streamer adds one
+browser source in OBS, and alerts, the chat bot, song requests, TTS and the multichat all arrive through
+it. Nothing to install on their machine, nothing to update between streams.
 
-### 🚀 What I build
+Fourteen backend services, eleven frontends, four shared packages, one monorepo, one
+author.
 
-I design and run **[MemeLab](https://memelab.ru)** — a production platform for live streamers.
-It's a pnpm + Turborepo monorepo of ~12 microservices, all self-hosted and shipped to real users.
+### What the viewer sees
 
-| Service | What it does |
+| | |
 |---|---|
-| 🎛 **memalerts** | Core platform — auth, OAuth, user profiles |
-| 🤖 **chatbot** | AI chatbot for Twitch, Kick, YouTube, VK |
-| 💬 **multichat** | Multi-platform chat aggregator + OBS widgets |
-| 🔔 **alerts** | Stream alerts (donations, subs, raids, follows) |
-| 📊 **statistics** | Streamer CMS / viewer CRM |
-| 🪙 **points** | Twitch channel-points miner |
-| 🧠 **ai-gateway** | LLM proxy + multi-provider failover |
-| 🗣 **voice** | TTS gateway with voice cloning (XTTS/F5) |
-| 📣 **notify** | Telegram/MAX stream announcements |
+| **alerts** | Donations, subs, raids and follows drawn on screen. Movement and hold time come from the event class, so a raid does not behave like a follow; `duration = NULL` means "you decide". |
+| **chatbot** | A bot living in Twitch, YouTube and VK Video chat. Replies, reacts to channel-point redemptions, and knows which game is on the screen before it opens its mouth. |
+| **multichat** | Every platform's chat in one dock — and the dock and the OBS overlay are literally the same renderer, so the preview can't lie about the broadcast. |
+| **memes** | Viewers put memes on the stream; the streamer approves or kills them from a deck. |
+| **music** | Song requests bought with channel points or a donation. Donations skip the queue. |
+| **voice** | TTS for donation read-outs and bot lines, running on a monthly credit budget per service. |
 
----
+### What the streamer sees
 
-### 🛠 Tech I work with
+| | |
+|---|---|
+| **memalerts** | The account itself: login, OAuth tokens for every platform, and the profile every satellite service reads. |
+| **statistics** | Viewer CRM — who showed up, how often, what they spent. |
+| **notify** | "Stream is live" into Telegram and MAX. |
+| **points** | Twitch channel-point miner: browser daemons orchestrated from a separate box. |
+| **community** | The Telegram support forum, answered by a grounded assistant instead of a FAQ page. |
+| **streamdeck** | Physical buttons and dials. One action catalog, deck tokens, and `/internal/deck/*` on six services. |
 
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black)
-![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat&logo=prisma&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
+### What holds it up
 
-**Areas:** distributed systems · microservice architecture · LLM integration & failover · real-time chat (Redis pub/sub, Centrifugo, WebSockets) · CI/CD & self-hosted DevOps · Chrome extensions (MV3) · TTS / voice synthesis
+| | |
+|---|---|
+| **ai-gateway** | One door to every model, with failover and a spend ledger. A service is issued a gateway secret; the provider keys live in exactly one place. |
+| **server-core** | Express, health, logging, Redis and Prisma — copied into every service and rebuilt from source inside each image, never shipped as a stale `dist`. |
+| **ui** | 69 React components, three self-hosted typefaces with full Cyrillic, one warm-charcoal palette, six motion intents. Animation that fits none of them does not ship. |
+| **chrome-extension** | One MV3 extension, six modules. Settings live on each service's own site; the popup is a launcher, not a settings panel. |
 
----
+### Five decisions I would defend
 
-### 💡 What I'm good at
+- **Self-hosted on purpose.** Coolify on my own VPS, Traefik in front, a Docker image per service. There is no GitHub Actions in the deploy path — the runner minutes cost more than the machine does.
+- **The platform files bugs against itself.** Every 5xx goes into a journal that outlives the container log by two weeks; three of one signature inside 24 hours opens a report automatically, so a user's "it broke yesterday" is still checkable today.
+- **One lockfile per service.** Each image builds from its own copied context, so a single root lockfile would be a promise the build cannot keep. A validator refuses the push when any of them drift.
+- **Bot behaviour is measured before it ships.** A chat simulator replays real channel logs against every prompt change. "It feels better now" is not a result.
+- **AI-look is a structural defect, not a palette problem.** The design charter has eleven tests, and none of them is about colour. "Looks like it was generated" is never answered by switching the theme.
 
-- **Microservice monorepos** — shared packages, isolated builds, per-service lockfile discipline
-- **AI/LLM plumbing** — multi-provider gateways with cost-aware routing, circuit breakers, and automatic failover across Claude / GPT / Gemini / Qwen / DeepSeek
-- **Self-hosted infrastructure** — Docker, Coolify auto-deploy, Traefik routing, VPS orchestration, zero GitHub Actions cost
-- **Real-time systems** — multi-platform chat aggregation, OBS overlays, live alerts
-- **Shipping end-to-end** — from Prisma schema to React UI to production deploy
+### Counted in the repo on 6 September 2026
 
----
+- ~476,000 lines of TypeScript — tests, builds and generated clients excluded
+- 1,383 test files · 215 Prisma models · 11 frontends
+- 4,148 commits since 29 March 2026, essentially all of them mine
 
-### 📈 GitHub Stats
+### Elsewhere
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=batalovmv&show_icons=true&theme=tokyonight&hide_border=true" height="160" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=batalovmv&layout=compact&theme=tokyonight&hide_border=true" height="160" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=batalovmv&theme=tokyonight&hide_border=true" height="160" />
-</p>
-
----
-
-<p align="center"><i>Building tools that make streaming smarter, one service at a time.</i></p>
+[memelab.ru](https://memelab.ru) · [t.me/memelab_ru](https://t.me/memelab_ru) · [batalov94@gmail.com](mailto:batalov94@gmail.com)
